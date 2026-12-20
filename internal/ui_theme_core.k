@@ -1,4 +1,4 @@
-namespace core;
+namespace ui_theme_core;
 
 fn default_token(slot: i64, dark: bool) -> i64 {
     if slot == 0 { return if dark { 18 } else { 245 }; }

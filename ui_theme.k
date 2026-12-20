@@ -1,7 +1,7 @@
 namespace ui_theme;
 
 import std;
-import .internal.core;
+import .internal.ui_theme_core;
 
 struct ThemeResult {
     ok:     bool = false,
@@ -22,7 +22,7 @@ fn resolve_theme(slot: i64, dark: bool, override_val: i64) -> ThemeResult {
     if override_val < 0 {
         return ThemeResult { ok: false, rc: 2, .. };
     }
-    let base = core::default_token(slot, dark);
+    let base = ui_theme_core::default_token(slot, dark);
     if base < 0 {
         return ThemeResult { ok: false, rc: 1, .. };
     }
