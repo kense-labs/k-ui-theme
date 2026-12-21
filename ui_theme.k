@@ -10,7 +10,7 @@ struct ThemeResult {
     source: i64  = 0,
 }
 
-fn theme_diagnostic(rc: i64) -> const u8[:] {
+inline fn theme_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "unknown_theme_token"; }
     if rc == 2 { return "negative_override_value"; }
@@ -18,7 +18,7 @@ fn theme_diagnostic(rc: i64) -> const u8[:] {
 }
 
 // source: 1=override, 2=dark_theme, 3=light_theme
-fn resolve_theme(slot: i64, dark: bool, override_val: i64) -> ThemeResult {
+inline fn resolve_theme(slot: i64, dark: bool, override_val: i64) -> ThemeResult {
     if override_val < 0 {
         return ThemeResult { ok: false, rc: 2, .. };
     }
